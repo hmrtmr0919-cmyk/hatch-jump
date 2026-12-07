@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マルたびの部屋へ</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f6f8; color: #222; }
+  @media (prefers-color-scheme: dark) { body { background: #14181f; color: #eee; } }
+  .box { text-align: center; padding: 24px; }
+  a.btn { display: inline-block; margin-top: 16px; padding: 14px 28px; border-radius: 12px; background: #3460fb; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div style="font-size:40px">🚃</div>
+  <p>マルたびの部屋へ移動中…</p>
+  <p>自動で開かないときは、下のボタンを押してね</p>
+  <a class="btn" href="hatch://thread/62063d44-24d0-46e6-9ba0-cb7cf778a015">部屋を開く</a>
+</div>
+<script>
+  setTimeout(function(){ location.href = "hatch://thread/62063d44-24d0-46e6-9ba0-cb7cf778a015"; }, 400);
+</script>
+</body>
+</html>
