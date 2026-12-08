@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass 見本</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, sans-serif; min-height: 100vh; background: linear-gradient(135deg,#2b1055 0%,#7597de 45%,#ff7e5f 100%); position: relative; overflow-x: hidden; padding: 28px 18px 40px; }
+  .blob { position: fixed; border-radius: 50%; filter: blur(34px); opacity: .75; pointer-events: none; }
+  .glass { background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(255,255,255,.12) 55%, rgba(255,255,255,.22)); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -8px 16px rgba(255,255,255,.12), 0 10px 24px rgba(20,10,60,.25); color: #fff; }
+  h1 { color:#fff; font-size:20px; margin-bottom:4px; text-shadow:0 1px 8px rgba(20,10,60,.4); }
+  .sub { color:rgba(255,255,255,.85); font-size:13px; margin-bottom:22px; }
+  .tabs { display:flex; position:relative; border-radius:999px; padding:5px; max-width:420px; }
+  .lens { position:absolute; top:5px; bottom:5px; border-radius:999px; background:linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.2)); border:1px solid rgba(255,255,255,.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 4px 14px rgba(20,10,60,.3); transition: left .45s cubic-bezier(.3,1.4,.4,1), width .45s cubic-bezier(.3,1.4,.4,1); }
+  .tab { flex:1; text-align:center; padding:11px 0; font-size:15px; font-weight:600; position:relative; z-index:1; cursor:pointer; border:none; background:transparent; color:#fff; font-family:inherit; text-shadow:0 1px 6px rgba(20,10,60,.35); -webkit-tap-highlight-color:transparent; }
+  .card { margin-top:20px; border-radius:24px; padding:20px; max-width:420px; }
+  .row { display:flex; justify-content:space-between; align-items:flex-end; }
+  .btn { margin-top:20px; display:block; width:100%; max-width:420px; text-align:center; padding:15px 0; border-radius:999px; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent; transition: transform .22s cubic-bezier(.3,1.6,.4,1); }
+  .btn.pressed { transform: scale(1.06); }
+  .slider-row { margin-top:20px; max-width:420px; border-radius:24px; padding:18px 20px; }
+  input[type=range] { width:100%; margin-top:10px; accent-color:#fff; }
+  .note { color:rgba(255,255,255,.8); font-size:12px; margin-top:8px; }
+</style>
+</head>
+<body>
+  <div class="blob" style="width:230px;height:230px;background:#ff5f9e;top:-60px;right:-40px"></div>
+  <div class="blob" style="width:180px;height:180px;background:#ffd76e;bottom:-50px;left:-40px"></div>
+  <div class="blob" style="width:130px;height:130px;background:#4ee0c3;bottom:60px;right:40px"></div>
+
+  <h1>Liquid Glass 見本</h1>
+  <p class="sub">CSSで近づけた版。タブ・ボタン・スライダーが全部触れるよ</p>
+
+  <div class="glass tabs" id="tabs">
+    <div class="lens" id="lens"></div>
+    <button class="tab" data-i="0">天気</button>
+    <button class="tab" data-i="1">写真</button>
+    <button class="tab" data-i="2">音楽</button>
+  </div>
+
+  <div class="glass card">
+    <div class="row">
+      <div>
+        <div id="city" style="font-size:16px;font-weight:600">京都</div>
+        <div id="desc" style="font-size:13px;opacity:.85">くもり</div>
+      </div>
+      <div id="big" style="font-size:46px;font-weight:200;line-height:1">16°</div>
+    </div>
+    <p class="note">ガラスの縁で後ろの色がにじむのが屈折っぽさ。本物（WebGL2）は縁の歪みまで描く</p>
+  </div>
+
+  <button class="glass btn" id="btn">押すとふくらむボタン</button>
+
+  <div class="glass slider-row">
+    <div style="font-size:14px;font-weight:600">明るさ <span id="bval">40</span></div>
+    <input type="range" id="bright" min="0" max="100" value="40">
+  </div>
+
+<script>
+  var data = [
+    {city:'京都', desc:'くもり', big:'16°'},
+    {city:'写真', desc:'今日の1枚', big:'📷'},
+    {city:'音楽', desc:'再生中', big:'♪'}
+  ];
+  var tabs = document.querySelectorAll('.tab');
+  var lens = document.getElementById('lens');
+  function place(i){
+    var t = tabs[i];
+    lens.style.left = t.offsetLeft + 'px';
+    lens.style.width = t.offsetWidth + 'px';
+    document.getElementById('city').textContent = data[i].city;
+    document.getElementById('desc').textContent = data[i].desc;
+    document.getElementById('big').textContent = data[i].big;
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ place(parseInt(t.getAttribute('data-i'),10)); });
+  });
+  window.addEventListener('resize', function(){ place(0); });
+  requestAnimationFrame(function(){ place(0); });
+
+  var btn = document.getElementById('btn');
+  btn.addEventListener('pointerdown', function(){ btn.classList.add('pressed'); });
+  btn.addEventListener('pointerup', function(){ btn.classList.remove('pressed'); });
+  btn.addEventListener('pointerleave', function(){ btn.classList.remove('pressed'); });
+  btn.addEventListener('click', function(){
+    btn.textContent = '押せた！ ✓';
+    setTimeout(function(){ btn.textContent = '押すとふくらむボタン'; }, 1200);
+  });
+
+  var r = document.getElementById('bright');
+  r.addEventListener('input', function(){ document.getElementById('bval').textContent = r.value; });
+</script>
+</body>
+</html>
